@@ -39,6 +39,32 @@ def reconstruct_path(predecessors: dict[object, float | None], start: object, en
     return path if (path and path[0] == start) else []
 
 def exec_excercise_01():
+    """
+        Implementação do algoritmo de Dijkstra usando uma min-heap de prioridade.
+
+        Adicionei critérios de desempate por número de saltos e valor do nó, para isso,
+        cada entrada na heap armazena uma tupla (distância, saltos, nó). Assim, quando
+        dois caminhos têm o mesmo custo, o heap ordena automaticamente pelo menor
+        número de saltos.
+
+        A condição de relaxamento aceita uma nova entrada quando:
+            (a) new_dist < dist[v] — caminho estritamente mais curto, ou
+            (b) new_dist == dist[v] AND new_hops < hops[v] — mesmo custo, mas menos saltos
+
+        Após o término, reconstruct_path percorre o dicionário de predecessores
+        do destino até a origem e inverte a lista para obter a ordem correta.
+
+        Análise de Desempenho:
+            Seja V = número de vértices e E = número de arestas.
+
+            Tempo: O((V + E) log E)
+            - Para cada aresta relaxada, fazemos um push na heap → O(log E).
+            - No pior caso relaxamos todas as E arestas e visitamos todos os V vértices.
+
+            Espaço: O(V + E)
+            - Os dicionários dist, hops e predecessors ocupam O(V) cada.
+            - A heap pode ter até O(E) entradas.
+    """
     print("="*40)
     print("Exercício 1")
     print("="*40)
